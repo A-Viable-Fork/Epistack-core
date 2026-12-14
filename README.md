@@ -2,6 +2,12 @@
 
 This is the part of [EpiStack](https://github.com/A-Viable-Fork/epistack) that a kernel builds on: the gate that admits a claim only when it grounds, the schema and grading it runs on, the typed API over it, the scaffolder that turns a config into a working kernel, the tools that pin all of this into a kernel's own repository, and the emitter that writes a kernel as one static snapshot file.
 
+<!-- layers:begin -->
+## Where this fits
+
+Epistack-core is the minimal part of a claim protocol that a new knowledge base pins: the gate, the schema and grading, a typed API and a scaffolder. Anyone starting a typed claim graph for their own domain copies it at an exact commit, and every snapshot they publish names the gate that produced it, so others can check it with the same bytes. It builds on a claim protocol ([epistack](https://github.com/A-Viable-Fork/epistack)).
+<!-- layers:end -->
+
 A kernel is a typed claim graph for one domain: its kinds, the ceiling each kind may reach, its sources, and the claims it admits. Every kernel built on this core runs the same gate, so a snapshot from any of them can be checked by anyone holding the same gate bytes.
 
 ## Pin it to build a kernel; fork it to change EpiStack
@@ -11,6 +17,50 @@ To build a kernel, pin this core in your own repository. Your repository holds y
 Fork this repository only to change EpiStack itself: the gate, the schema, the grading, the API. A change like that belongs upstream, and a kernel built on a fork shows a different `kernel_hash` in every snapshot it writes, so nobody mistakes it for the shared gate.
 
 `docs/pin-and-fork.md` walks through both.
+
+## Two worked examples
+
+**Scaffold a kernel from a config.** A config names the kinds a new kernel adopts and the sources it accepts:
+
+```json
+{
+  "kernel_id": "demo-empty",
+  "adopted_type_hashes": ["measurement", "forum"],
+  "local_kinds": [],
+  "sources": [
+    { "source_id": "src:demo-a", "source_class": "peer-reviewed", "description": "a demo peer-reviewed source" },
+    { "source_id": "src:demo-b", "source_class": "dataset", "description": "a demo dataset" }
+  ],
+  "time_lock": { "setting": "light" }
+}
+```
+
+```
+$ node scaffolder/new-kernel.mjs scaffolder/examples/valid-empty.json --clean
+[1] every adopted kind is in the shared subtree and its pinned hash matches
+  ok   adopts common kind 'measurement', which is present in the shared subtree
+  ok   the pinned hash for 'measurement' still matches the shared subtree
+  ...
+[2] the source table and kind table build, and the gate accepts the empty store
+  ok   the kernel builds: source table, kind table, and the empty store all valid
+  ok   the empty kernel has zero claims (got 0)
+  ok   the empty contribution is accepted by the real gate (got accepted)
+new-kernel: the generated kernel passed its check
+```
+
+The scaffolder writes the kernel's files and then runs the real gate over them; it holds no rules of its own. Without `--clean` the files stay, ready for claims.
+
+**A config the gate refuses.** The same command on a config whose only source has a class outside the shared menu (`"source_class": "hearsay"`):
+
+```
+$ node scaffolder/new-kernel.mjs scaffolder/examples/broken-source-class.json --clean
+[2] the source table and kind table build, and the gate accepts the empty store
+ FAIL  the kernel fails to build: source src:x: bad source_class hearsay
+check-demo-badclass: 1 FAILURE(S)
+new-kernel: the generated kernel FAILED its check (see the named cause above)
+```
+
+The failure names the source and the value at fault, and the command exits nonzero, so a kernel with an unknown source class never starts.
 
 ## What is here
 
