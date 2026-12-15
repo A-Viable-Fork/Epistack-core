@@ -1,0 +1,43 @@
+{
+  "dirs": {
+    ".": "EpiStack core: the minimal part of the claim protocol a new kernel pins: the gate, schema and grading, a typed API and a scaffolder.",
+    "api": "The typed API over the kernel: read, propose, compose and contest.",
+    "api/providers": "Providers the API runs against: local, local management and remote.",
+    "build": "Rederivation from EpiStack, the core's own check, snapshot and vendoring tools.",
+    "corpora": "Case data shared by kernels.",
+    "corpora/_shared": "Types shared across corpora.",
+    "docs": "The API and protocol specifications, and how to pin or fork.",
+    "kernel": "The trusted core: gate, schema, grading, store and analysis.",
+    "kernel/analysis": "Gaps, alternatives, reconciliation and robustness.",
+    "kernel/composition": "Composition of claims: algebra, framing, stance and records.",
+    "kernel/compute": "Registered computations and transforms.",
+    "kernel/gate": "The gate that admits a claim only when it grounds.",
+    "kernel/grounding": "Grounding checks and earned grades.",
+    "kernel/motions": "Motions on claims: compare, decompose, perturb.",
+    "kernel/schema": "Record schemas, confidence, edges, glossary and provenance.",
+    "kernel/store": "The claim store: apply, currency, decay, exclusion and the graph.",
+    "scaffolder": "Scaffolds a new kernel from a config.",
+    "scaffolder/examples": "Example kernel configs, valid and deliberately broken.",
+    "scaffolder/pin": "Pins and checks the substrate a new kernel vendors."
+  },
+  "docs": {
+    "README.md": "What the core is, what a kernel is, and how to start one.",
+    ".gitignore": "Files git leaves out.",
+    "DERIVATION.json": "What this repository copied from EpiStack and from which commit; written by build/rederive.mjs.",
+    "LICENSE": "Which license covers which part.",
+    "LICENSE-CC-BY.txt": "The CC BY 4.0 text.",
+    "LICENSE-CC0.txt": "The CC0 text.",
+    "api/README.md": "Describes the API layer.",
+    "kernel/README.md": "Describes the trusted core layer.",
+    "corpora/LICENSE": "License of the case data.",
+    "docs/api.md": "The read-and-propose contract between clients and the kernel.",
+    "docs/pin-and-fork.md": "Pin to build a kernel, fork to change EpiStack.",
+    "docs/protocol-spec.md": "The normative protocol: record formats, grounding, the gate, the crossing, the client contract.",
+    "scaffolder/kernel-config.schema.json": "Schema of a kernel config.",
+    "scaffolder/examples/valid-empty.json": "A valid empty kernel config.",
+    "scaffolder/examples/broken-source-class.json": "A config that must fail: a bad source class.",
+    "scaffolder/examples/broken-unadopted-hash.json": "A config that must fail: an unadopted hash.",
+    "infra.json": "Which of the shared kit's checks this repository runs.",
+    "infra.lock.json": "Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool."
+  }
+}
